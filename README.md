@@ -67,6 +67,10 @@ La IA se utilizó como apoyo técnico iterativo para construir, depurar y docume
 
 ---
 
+## Enlace a la página donde esta desplegado el proyecto
+
+https://vinisite-kappa.vercel.app/
+
 ## Estructura del proyecto
 
 ```text
@@ -78,3 +82,7 @@ Vinisite/
 │   ├── data.js         # Catálogo inicial de vinilos y apartados de ejemplo
 │   └── app.js          # Navegación, filtros, API, formulario, historial y localStorage
 └── README.md           # Documentación técnica del proyecto
+
+
+
+
