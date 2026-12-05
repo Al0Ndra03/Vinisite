@@ -127,6 +127,39 @@ function renderCatalog() {
   grid.innerHTML = filtered.map((vinyl) => createVinylCardHTML(vinyl)).join("");
 }
 
+function searchItunesJsonp(term) {
+  return new Promise((resolve, reject) => {
+    const callbackName = `vinisiteItunesCb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+    const script = document.createElement("script");
+    const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=album&limit=12&callback=${callbackName}`;
+
+    const cleanup = () => {
+      delete window[callbackName];
+      if (script.parentNode) script.parentNode.removeChild(script);
+    };
+
+    const timeoutId = setTimeout(() => {
+      cleanup();
+      reject(new Error("Tiempo de espera agotado al consultar iTunes"));
+    }, 10000);
+
+    window[callbackName] = (data) => {
+      clearTimeout(timeoutId);
+      cleanup();
+      resolve(data);
+    };
+
+    script.onerror = () => {
+      clearTimeout(timeoutId);
+      cleanup();
+      reject(new Error("No se pudo cargar la respuesta de iTunes"));
+    };
+
+    script.src = url;
+    document.body.appendChild(script);
+  });
+}
+
 async function handleApiSearch() {
   const searchInput = document.getElementById("search-input");
   const apiStatus = document.getElementById("api-status");
